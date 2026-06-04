@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shanvi 💖</title>
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(135deg,#ffd6e7,#f6a5c0);color:white;text-align:center;overflow-x:hidden}
+section{padding:60px 20px}
+.box{max-width:900px;margin:auto;background:rgba(255,255,255,.18);padding:25px;border-radius:25px;backdrop-filter:blur(10px)}
+h1{font-size:3rem}
+.flipwrap{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+.flip{width:220px;height:160px;perspective:1000px}
+.inner{position:relative;width:100%;height:100%;transition:.8s;transform-style:preserve-3d}
+.flip:hover .inner{transform:rotateY(180deg)}
+.front,.back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:15px;box-sizing:border-box}
+.front{background:#ff6fa5}
+.back{background:#ff3f86;transform:rotateY(180deg)}
+button{padding:12px 24px;border:none;border-radius:25px;background:#ff3f86;color:white;cursor:pointer}
+input{padding:12px;border:none;border-radius:20px}
+#secret{display:none}
+.song{margin:15px 0}
+.heart{position:fixed;bottom:-20px;animation:f 8s linear infinite}
+@keyframes f{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+</style>
+</head>
+<body>
+
+<section>
+<h1>🎂 Happy Birthday Shanvi 🎀💗</h1>
+<div class="box">
+<h2>For Myy Princess 🎀💗</h2>
+<p>A little birthday world made specially for you.</p>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h2>💌 Open Love Letter</h2>
+<p>Myy Princess 🎀💗,</p>
+<p>Happy Birthday. Today is all about celebrating you, your smile, your happiness and all the beautiful things that make you who you are.</p>
+<p>I hope this year brings you endless reasons to smile, unforgettable memories, success in everything you dream of, and happiness in every little moment.</p>
+<p>You deserve kindness, joy, laughter and all the wonderful things life can offer.</p>
+<p>Thank you for being such a lovely part of my days.</p>
+<p><b>With all my good wishes, countless smiles and lots of affection,<br>From Your Shaurya ❤️</b></p>
+</div>
+</section>
+
+<section>
+<h2>🎁 Cute Flip Messages</h2>
+<div class="flipwrap" id="cards"></div>
+</section>
+
+<section>
+<div class="box">
+<h2>🔐 Secret Birthday Vault</h2>
+<input id="pass" type="password" placeholder="Password">
+<button onclick="unlock()">Unlock</button>
+<div id="secret">
+<h3>Access Granted 💖</h3>
+<p>Myy Babyyyy 💗, you found the hidden corner of this website.</p>
+<p>I hope your birthday is filled with happiness, laughter and beautiful surprises.</p>
+<p>Never forget how amazing, special and wonderful you are.</p>
+<p>Happy Birthday Myy Princess 🎀💗</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h2>🌸 100 Wishes For My Princess 🎀💗</h2>
+<p id="wish">Click below to open Wish #1 💖</p>
+<button onclick="nextWish()">Open Next Wish 💖</button>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h2>🎵 Songs That Remind Me Of Us</h2>
+
+<div class="song"><b>Jeena Jeena</b><br>
+This song reminds me of the happiness you bring into my life, Myy Princess 🎀💗.</div>
+
+<div class="song"><b>Raabta</b><br>
+This song reminds me of our conversations, our laughs and the little moments that become beautiful memories.</div>
+
+<div class="song"><b>Kesariya</b><br>
+This song reminds me of warmth, comfort and the happiness of caring about someone special.</div>
+
+<div class="song"><b>Tum Se Hi</b><br>
+This song reminds me how some people can make ordinary days feel extraordinary.</div>
+
+<div class="song"><b>Heeriye</b><br>
+This song reminds me of smiles, happiness and memories I hope we keep creating.</div>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h1>👑 Final Message</h1>
+<p>Among billions of people in this world...</p>
+<h2>My favourite one is still you 💖</h2>
+<p>May your smile always stay as beautiful as it is today.</p>
+<h1>Happy Birthday Shanvi 🎂💗</h1>
+<p><b>With all my good wishes, countless smiles and lots of affection,<br>From Your Shaurya ❤️</b></p>
+</div>
+</section>
+
+<script>
+const messages=[
+"Your smile deserves its own fan club 💖",
+"You make ordinary days feel special 🎀",
+"If kindness had a face, it would look like yours 🌸",
+"You deserve every good thing life offers ✨",
+"The world is brighter because you're in it 💗",
+"My favourite notifications are from you 💕",
+"You make people feel comfortable 🌷",
+"Your happiness matters more than you know 💖",
+"Never underestimate how special you are 👑",
+"You turn simple moments into memories 🎂",
+"Keep smiling, Princess 🎀💗",
+"You deserve endless happiness 💕",
+"Your laughter is precious 🌸",
+"Stay amazing, always ✨",
+"Happy Birthday Babyyyy 💗"
+];
+const c=document.getElementById('cards');
+messages.forEach((m,i)=>{
+c.innerHTML+=`<div class="flip"><div class="inner"><div class="front">💖 Card ${i+1}</div><div class="back">${m}</div></div></div>`
+});
+
+function unlock(){
+if(document.getElementById('pass').value==="Shanrya"){
+document.getElementById('secret').style.display='block';
+}else alert("Wrong password 😅");
+}
+
+let n=0;
+const wishes=[];
+for(let i=1;i<=100;i++){
+wishes.push("Wish #"+i+": May your days be filled with happiness, smiles, success and beautiful memories, Myy Princess 🎀💗.");
+}
+function nextWish(){
+if(n<100){
+document.getElementById('wish').innerText=wishes[n];
+n++;
+}else{
+document.getElementById('wish').innerHTML="💖 You unlocked all 100 wishes! My final wish is that your smile never fades. Happy Birthday Myy Princess 🎀💗";
+}
+}
+
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='💖';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},700);
+</script>
+</body>
+</html>
